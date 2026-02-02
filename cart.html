@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Keranjang Belanja | PS Fashion</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+  <img src="images/logo.png" class="logo">
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="produk.html">Produk</a>
+    <a href="cart.html">Keranjang</a>
+  </nav>
+</header>
+
+<div class="cart-container">
+  <h1>Keranjang Belanja</h1>
+  <div id="cart-items"></div>
+  <div id="total-price"></div>
+  <a href="checkout.html" class="btn-checkout">Checkout</a>
+</div>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+const cartContainer = document.getElementById("cart-items");
+const totalPriceEl = document.getElementById("total-price");
+
+function renderCart() {
+  cartContainer.innerHTML = "";
+  let total = 0;
+
+  if (cart.length === 0) {
+    cartContainer.innerHTML = "<p>Keranjang masih kosong</p>";
+    totalPriceEl.innerHTML = "";
+    return;
+  }
+
+  cart.forEach((item, index) => {
+    const priceNumber = parseInt(item.price.replace(/\D/g, ""));
+    total += priceNumber;
+
+    cartContainer.innerHTML += `
+      <div class="cart-item">
+        <img src="${item.img}" width="100">
+        <div>
+          <h3>${item.name}</h3>
+          <p>Size: ${item.size}</p>
+          <p>Harga: ${item.price}</p>
+          <button onclick="removeItem(${index})">Hapus</button>
+        </div>
+      </div>
+    `;
+  });
+
+  totalPriceEl.innerHTML = "<b>Total: Rp " + total.toLocaleString("id-ID") + "</b>";
+}
+
+function removeItem(index) {
+  cart.splice(index, 1);
+  localStorage.setItem("cart", JSON.stringify(cart));
+  renderCart();
+}
+
+renderCart();
+</script>
+
+<footer>
+    <p>© 2026 PS Fashion. All Rights Reserved.</p>
+</footer>
+
+<script src="js/script.js"></script>
+
+
+</body>
+</html>

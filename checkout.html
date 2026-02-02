@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Checkout | PS Fashion</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+  <img src="images/logo.png" class="logo">
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="produk.html">Produk</a>
+    <a href="cart.html">Keranjang</a>
+  </nav>
+</header>
+
+<div class="checkout-container">
+  <h1>Checkout</h1>
+
+  <div class="checkout-grid">
+    
+    <!-- KIRI: FORM PEMBELI -->
+    <div class="checkout-form">
+      <h3>Data Pembeli</h3>
+      <input type="text" id="name" placeholder="Nama Lengkap">
+      <input type="text" id="address" placeholder="Alamat Lengkap">
+      <input type="text" id="phone" placeholder="No HP">
+
+      <h3>Metode Pembayaran</h3>
+      <select id="payment">
+        <option>Transfer Bank</option>
+        <option>COD (Bayar di Tempat)</option>
+        <option>OVO</option>
+        <option>DANA</option>
+        <option>SHOPEEPAY</option>
+      </select>
+
+      <button onclick="placeOrder()">Pesan Sekarang</button>
+    </div>
+
+    <!-- KANAN: RINGKASAN -->
+    <div class="checkout-summary">
+      <h3>Ringkasan Pesanan</h3>
+      <div id="checkout-items"></div>
+      <div id="checkout-total"></div>
+    </div>
+
+  </div>
+</div>
+
+
+<script>
+const cart = JSON.parse(localStorage.getItem("cart")) || [];
+const itemsContainer = document.getElementById("checkout-items");
+const totalContainer = document.getElementById("checkout-total");
+
+let total = 0;
+
+cart.forEach(item => {
+  const priceNumber = parseInt(item.price.replace(/\D/g, ""));
+  total += priceNumber;
+
+  itemsContainer.innerHTML += `
+    <p>${item.name} (${item.size}) - ${item.price}</p>
+  `;
+});
+
+totalContainer.innerHTML = "<b>Total: Rp " + total.toLocaleString("id-ID") + "</b>";
+
+function placeOrder() {
+  const name = document.getElementById("name").value;
+  const address = document.getElementById("address").value;
+  const phone = document.getElementById("phone").value;
+  const payment = document.getElementById("payment").value;
+
+  if (!name || !address || !phone) {
+    alert("Lengkapi data pembeli!");
+    return;
+  }
+
+  const orderData = {
+    name: name,
+    address: address,
+    phone: phone,
+    payment: payment,
+    items: cart,
+    date: new Date().toLocaleString("id-ID")
+  };
+
+  localStorage.setItem("order", JSON.stringify(orderData));
+  localStorage.removeItem("cart");
+
+  window.location.href = "invoice.html";
+}
+
+</script>
+
+<footer>
+    <p>© 2026 PS Fashion. All Rights Reserved.</p>
+</footer>
+
+<script src="js/script.js"></script>
+
+
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Invoice | PS Fashion</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+  <img src="images/logo.png" class="logo">
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="produk.html">Produk</a>
+    <a href="cart.html">Keranjang</a>
+  </nav>
+</header>
+
+<div class="invoice-container">
+  <div class="invoice-header">
+    <h1>INVOICE</h1>
+    <p>PS Fashion</p>
+  </div>
+
+  <div class="invoice-info">
+    <div>
+      <p><b>Nama:</b> <span id="inv-name"></span></p>
+      <p><b>Alamat:</b> <span id="inv-address"></span></p>
+      <p><b>No HP:</b> <span id="inv-phone"></span></p>
+    </div>
+    <div>
+      <p><b>Pembayaran:</b> <span id="inv-payment"></span></p>
+      <p><b>Tanggal:</b> <span id="inv-date"></span></p>
+    </div>
+  </div>
+
+  <table class="invoice-table">
+    <thead>
+      <tr>
+        <th>Produk</th>
+        <th>Ukuran</th>
+        <th>Harga</th>
+      </tr>
+    </thead>
+    <tbody id="inv-items">
+    </tbody>
+  </table>
+
+  <div class="invoice-total">
+    <h2 id="inv-total"></h2>
+  </div>
+
+  <button class="btn-print" onclick="window.print()">Cetak Invoice</button>
+</div>
+
+<script>
+const order = JSON.parse(localStorage.getItem("order"));
+
+if (!order) {
+  document.body.innerHTML = "<p>Data pesanan tidak ditemukan.</p>";
+} else {
+  document.getElementById("inv-name").textContent = order.name;
+  document.getElementById("inv-address").textContent = order.address;
+  document.getElementById("inv-phone").textContent = order.phone;
+  document.getElementById("inv-payment").textContent = order.payment;
+  document.getElementById("inv-date").textContent = order.date;
+
+  const itemsContainer = document.getElementById("inv-items");
+  let total = 0;
+
+  order.items.forEach(item => {
+    const priceNumber = parseInt(item.price.replace(/\D/g, ""));
+    total += priceNumber;
+
+    itemsContainer.innerHTML += `
+      <tr>
+        <td>${item.name}</td>
+        <td>${item.size}</td>
+        <td>${item.price}</td>
+      </tr>
+    `;
+  });
+
+  document.getElementById("inv-total").textContent =
+    "Total: Rp " + total.toLocaleString("id-ID");
+}
+</script>
+
+</body>
+</html>
